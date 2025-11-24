@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | DesTapa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+/* Importa la fuente Inter (usa el peso 900 para el título) */
+     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+         body { font-family: 'Inter', sans-serif; background-color: #f7fafc; }
+     </style> 
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <div class="relative h-[350px] overflow-hidden"> 
+        
+        <div class="absolute inset-0 bg-cover bg-center" 
+             style="background-image: url('{{ url_for('static', filename='images/parquelasantenas.jpg') }}');">
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-950 via-transparent to-blue-950 opacity-100"></div>
+            <div class="absolute inset-0 bg-black opacity-35"></div>
+        </div>
+
+        <header style="background-color: transparent;" class="absolute inset-x-0 top-0 text-white z-20">
+            <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center border-blue-800">
+                <a href="{{ url_for('home') }}" class="text-2xl font-bold rounded-lg p-2 transition duration-300">☁️ CDMX</a>
+                <div class="hidden md:flex space-x-6 text-lg tracking-wider font-medium">
+                    <a href="{{ url_for('home') }}" class="hover:text-gray-400 transition duration-300">INICIO</a>
+                    <a href="{{ url_for('calculadora_riesgo') }}" class="hover:text-gray-400 transition duration-300">ANÁLISIS</a>
+                    <a href="{{ url_for('buzon') }}" class="hover:text-gray-400 transition duration-300">BUZÓN</a>
+                </div>
+                <button id="menu-btn" class="md:hidden focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </nav>
+            <div id="mobile-menu" class="hidden md:hidden px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="{{ url_for('home') }}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">Inicio</a>
+                <a href="{{ url_for('calculadora_riesgo') }}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">Análisis</a>
+                <a href="{{ url_for('buzon') }}" class="text-white hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium">Buzón</a>
+            </div>
+        </header>
+        
+       <main class="absolute z-10 w-full flex justify-start items-center h-full p-4">
+    <h1 class="text-white text-8xl font-serif tracking-tight drop-shadow-2xl -mt-2 pl-20">
+        DesTapa
+    </h1>
+</main>
+    </div>
+
+
+<main class="flex-grow">
+     {% block content %}
+ 
+     {% with messages = get_flashed_messages(with_categories=true) %}
+             {% if messages %}
+                 <div class="max-w-4xl mx-auto mt-4 px-4">
+                     {% for category, message in messages %}
+                         <div class="p-4 mb-4 text-sm rounded-lg 
+                            {% if category == 'success' %} bg-green-100 text-green-800 {% endif %}
+                            {% if category == 'error' %} bg-red-100 text-red-800 {% endif %}
+                            {% if category == 'info' %} bg-blue-100 text-blue-800 {% endif %}
+                            " role="alert">
+                            {{ message }}
+                        </div>
+                     {% endfor %}
+                 </div>
+         {% endif %}
+     {% endwith %}
+
+     {# Se eliminó el segundo {% block content %} y el {{ content }} duplicado #}
+ 
+     {% endblock content %}
+</main>
+
+     <footer style="background-color: #0b0e38;" class="text-white mt-12">
+         <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+             <h3 class="text-xl font-bold mb-4 text-white-400">Números de Emergencia</h3>
+         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div>
+                    <p class="font-semibold text-white-400">Emergencias Generales</p>
+                    <p class="text-lg">911</p>
+                </div>
+                <div>
+                    <p class="font-semibold text-white-400">Locatel</p>
+                    <p class="text-lg">56 58 11 11</p>
+                </div>
+                <div>
+                    <p class="font-semibold text-white-400">Protección Civíl</p>
+                    <p class="text-lg">56 83 22 22</p>
+                </div>
+                <div>
+                    <p class="font-semibold text-white-400">SGIRPC-CDMX</p>
+                    <p class="text-lg">55 2583 6927</p>
+                </div>
+            </div>
+            <div class="mt-8 text-center text-gray-400 text-sm">
+                &copy; 2025 DesTapa. Proyecto Educativo de Prevención.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+     // Lógica simple para el menú móvil
+    document.getElementById('menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Lógica simple para el carrusel
+        document.addEventListener('DOMContentLoaded', function() {
+            const items = document.querySelectorAll('.carousel-item');
+            const totalItems = items.length;
+            let currentIndex = 0;
+
+            function showItem(index) {
+                    items.forEach((item, i) => {
+                    item.classList.remove('active');
+                    if (i === index) {
+                        item.classList.add('active');
+                    }
+                });
+            }
+
+            function nextItem() {
+                currentIndex = (currentIndex + 1) % totalItems;
+                showItem(currentIndex);
+            }
+
+            // Mostrar el primer elemento
+            if (totalItems > 0) {
+                showItem(currentIndex);
+            // Iniciar el carrusel automático
+                setInterval(nextItem, 5000); // Cambia cada 5 segundos
+         }
+     });
+    </script>
+</body>
+</html>

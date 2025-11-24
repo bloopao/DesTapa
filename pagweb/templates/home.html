@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+{% if hay_alerta %}
+        <div class="bg-red-700 text-white text-center py-6 px-4 mb-8 rounded-lg shadow-2xl border-4 border-red-900 w-full mx-auto">
+            <h4 class="text-3xl md:text-4xl font-extrabold mb-2">¡ALERTA DE INUNDACIÓN ACTIVA!</h4>
+            <p class="text-xl md:text-2xl">Se ha detectado reportes en la zona.</p>
+            <p class="text-lg md:text-xl font-semibold mt-2">¡Tome precauciones y manten la calma.</p>
+        </div>
+    {% endif %}
+
+
+    <section class="py-20 text-blue-900" style="background-color: #ffffff;">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="flex flex-col md:flex-row items-center gap-8">
+            
+            <div class="md:w-1/2 lg:w-3/5 text-center md:text-left">
+                <h1 class="text-3xl md:text-4xl font-extrabold mb-4 leading-tight">
+                    Recomendaciones
+                </h1>
+                
+                <p class="text-lg text-blue-900 mb-6">
+                    Navega y descubre las claves para prevenir de forma estrategica una inundación, con el buzon puedes hacer reportes 
+                    (coladeras tapadas, lluvias muy fuertes, inundación, exceso de residuos). Tu participación es la clave para
+                    mantener la zona en excelentes condiciones.
+                </p>
+                
+            </div>
+            
+           <div class="w-full md:w-1/2 lg:w-2/5 flex-shrink-0 mt-8 md:mt-0 h-64 rounded-xl shadow-2xl" 
+                style="background-image: url('{{ url_for('static', filename='images/lluvia.jpg') }}'); 
+                background-size: cover; background-position: center;">
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+
+<!--prevencion rapida -->
+<section class="py-12 md:text-center" style="background-color: #0b0e38;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style="background-color: #0b0e38;">
+        <h2 class="text-4xl font-extrabold text-white text-left mb-10">Prevención</h2> 
+        
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+
+            <!--1er seccion-->
+            <div class="flex flex-col items-center bg-white p-4 rounded-xl shadow-lg hover:shadow-xl transition duration-300 cursor-pointer border-b-4">
+    
+                <p class="text-md font-semibold text-center mb-3 text-gray-800">Revisar Coladeras.</p>
+                <p>En caso de lluvias intensas.</p>
+                <i>Observa si está tapada, si es asi no dudes en comunicarlo en el buzón.</i>
+    
+                     <img 
+                         src="https://t3.ftcdn.net/jpg/03/58/20/68/360_F_358206857_aY65dZCKzPnT8L4RJXWMfewXFW1dPoTq.jpg" 
+                         alt="Representación de una cadena humana o acción comunitaria"
+                        class="w-full h-auto object-cover rounded-lg"
+                     >
+    
+            </div>
+            <!--2da seccion-->
+            <div class="flex flex-col items-center bg-white p-4 rounded-xl shadow-lg hover:shadow-xl transition duration-300 cursor-pointer border-b-4">
+    
+                <p class="text-md font-semibold text-center mb-3 text-gray-800">Mochila de Emergencia.</p>
+                <p>Escencial para las primeras 72 horas.</p>
+                <i>Dejala en un lugar con facil acceso, en caso de inundación tomala lo antes posible.</i>
+
+
+    
+                     <img 
+                         src="https://tse3.mm.bing.net/th/id/OIP.Vma8x8RFMOGZy7g6ceyNOAHaEm?rs=1&pid=ImgDetMain&o=7&rm=3" 
+                         alt="Representación de una cadena humana o acción comunitaria"
+                        class="w-full h-auto object-cover rounded-lg"
+                     >
+    
+            </div>
+                    
+<!--3da seccion-->
+            <div class="flex flex-col items-center bg-white p-4 rounded-xl shadow-lg hover:shadow-xl transition duration-300 cursor-pointer border-b-4">
+    
+                <p class="text-md font-semibold text-center mb-3 text-gray-800">Salvasguardarse.</p>
+                <i>Resguardate en un lugar seguro, ubica la sección de analisis para ver si tu hogar es seguro.</i>
+    
+                     <img 
+                         src="https://img.freepik.com/vector-premium/concepto-hogar-familia-feliz_38747-592.jpg?w=2000" 
+                         alt="Representación de una cadena humana o acción comunitaria"
+                        class="w-full h-auto object-cover rounded-lg"
+                     >
+    
+            </div>
+                    
+
+<!--4da seccion-->
+            <div class="flex flex-col items-center bg-white p-4 rounded-xl shadow-lg hover:shadow-xl transition duration-300 cursor-pointer border-b-4">
+    
+                <p class="text-md font-semibold text-center mb-3 text-gray-800">Informar.</p>
+                <i>Mantente informado en todo momento por medios oficiales y manten la calma.</i>
+    
+                     <img 
+                         src="https://image.freepik.com/vector-gratis/personas-viendo-noticias-tv_23-2148555953.jpg" 
+                         alt="Representación de una cadena humana o acción comunitaria"
+                        class="w-full h-auto object-cover rounded-lg"
+                     >
+    
+            </div>
+                    
+
+<!--5da seccion-->
+            <div class="flex flex-col items-center bg-white p-4 rounded-xl shadow-lg hover:shadow-xl transition duration-300 cursor-pointer border-b-4">
+    
+                <p class="text-md font-semibold text-center mb-3 text-gray-800">Reportar.</p>
+                <i>Mantente comunicado con amigos, familiares o personas de confianza.</i>
+    
+                     <img 
+                         src="https://as2.ftcdn.net/v2/jpg/03/92/02/57/1000_F_392025773_4fRYn6zUrfuPyFjDR83il7CdUl06txKo.jpg" 
+                         alt="Representación de una cadena humana o acción comunitaria"
+                        class="w-full h-auto object-cover rounded-lg"
+                     >
+    
+            </div>
+</section>
+
+<!-- ver distribucion de bloques -->
+<section class="py-24 text-white" style="background-color: #0b0e38;">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+        
+        <h1 class="text-5xl md:text-6xl font-bold mb-4 leading-tight">
+            Conoce más.
+        </h1>
+        
+        <p class="text-xl text-gray-300 mb-12 max-w-3xl mx-auto">
+            Conoce las funciones clave de los servicios de apoyo y prepárate con tu mochila de emergencia. Toda la información importante en un solo lugar.
+        </p>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            
+            <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 hover:shadow-2xl transition duration-300 transform hover:scale-105">
+                <h3 class="text-2xl font-bold mb-3 text-blue-900">Protección Civil</h3>
+                <p class="text-blue-900 mb-4 text-md">
+                    Salvaguarda tu vida e integridad ante desastres.
+                </p>
+                <i class="text-blue-900">
+                    56 83 22 22</i>
+               
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 hover:shadow-2xl transition duration-300 transform hover:scale-105">
+                <h3 class="text-2xl font-bold mb-3 text-blue-900">Mochila de Emergencia</h3>
+                <p class="text-blue-900 mb-4 text-md">
+                    Añade (documentos, linterna, alimentos, agua, producto de higiene, radio, kit de auxilio, ropa, llaves, dinero).
+                </p>
+               
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 hover:shadow-2xl transition duration-300 transform hover:scale-105">
+                <h3 class="text-2xl font-bold mb-3 text-blue-900">911</h3>
+                <p class="text-blue-900 mb-4 text-md">
+                    Brinda la atención inmediata y primeros auxilios a traves del celular en lo que llega la ambulancia.
+                </p>
+               
+            </div>
+
+        </div>
+        
+    </div>
+</section>
+
+<!--sobre nuestro proyecto-->
+<section class="py-12 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-xl overflow-hidden shadow-2xl flex flex-col md:flex-row" style="background-color: #0b0e38;">
+            
+            <div class="p-8 md:p-12 flex-1 flex flex-col justify-center text-white">
+                <h2 class="text-4xl font-extrabold mb-4 border-b-2 border-white-500 pb-2 inline-block">
+                    ¿Quienes somos?
+                </h2>
+                <p class="text-lg mb-4 text-gray-300">
+                    Somos un equipo interesado en la zona, nuestra mision es bridarte la mejor prevención
+                    acerca de las inundaciones que suceden en Av Canal de Garay por Plaza "Las Antenas".
+                    Te invitamos a revisar nuestra pagina web, en ella encontrarás secciones interesantes
+                    sobre todo te invitamos a unirte en está comunidad con la finalidad de participar en el
+                    buzon, al participar ayudarás a la comunidad prevenirse en caso de una inundación. 
+                </p>
+
+            </div>
+            
+            <div class="w-full md:w-1/2 lg:w-2/5 flex-shrink-0">
+                <img 
+                    src="https://www.jornada.com.mx/2014/01/10/fotos/027n1cap-2.jpg" 
+                    alt="Imagen representativa del equipo o misión" 
+                    class="w-full h-full object-cover"
+                >
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}
